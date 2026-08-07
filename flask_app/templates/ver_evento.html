@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ver evento</title>
+    <link rel="stylesheet" href="../static/css/vista_evento.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>{{evento.nombre}}</h1>
+            <div>
+                <a href="/dashboard">Inicio</a>
+                <a href="/cerrar_sesion">Cerrar sesión</a>
+            </div>
+            <p>Organizado por: {{evento.usuarios_nombre}}</p>
+        </header>
+        <article>
+            <p>Ubicación: {{evento.ubicacion}}</p>
+            <p>Fecha: {{evento.fecha_evento.strftime('%d-%m-%Y')}}</p>
+            <p>Detalles: {{evento.detalle}}</p>
+        </article>
+    </main>
+</body>
+</html>

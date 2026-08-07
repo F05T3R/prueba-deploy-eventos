@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar evento</title>
+    <link rel="stylesheet" href="../static/css/formulario_evento.css">
+</head>
+<body>
+    <main>
+        <h2>Editar viaje</h2>
+        <div class="botones_nav">
+            <a href="/dashboard">Inicio</a>
+            <a href="/cerrar_sesion">Cerrar sesión</a>
+        </div>
+        <article>
+            <form class="formulario-evento" action="/actualizar_evento/{{evento.id}}" method="post">
+                <label for="nombre">Nombre: </label>
+                <input type="text" name="nombre" id="nombre" value="{{evento.nombre}}">
+                <label for="ubicacion">Ubicación: </label>
+                <input type="text" name="ubicacion" id="ubicacion" value="{{evento.ubicacion}}">
+                <label for="fecha_evento">Fecha: </label>
+                <input type="date" name="fecha_evento" id="fecha_evento" value="{{evento.fecha_evento.strftime('%Y-%m-%d')}}">
+                <label for="detalle">Detalle: </label>
+                <input type="text" name="detalle" id="detalle" value="{{evento.detalle}}">
+                {% with messages = get_flashed_messages(category_filter=['evento']) %}
+                    {% if messages %}
+                        {% for mensaje in messages %}
+                            <p class="error">{{mensaje}}</p>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                <input type="submit" value="Guardar cambios">
+            </form>
+        </article>
+    </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Inicio de sesión</title>
+    <link rel="stylesheet" href="../static/css/index.css">
+</head>
+<body>
+    <main>
+        <article>
+            <h1>Registro</h1>
+
+            {% with messages = get_flashed_messages(category_filter=['registro']) %}
+            {% if messages %}
+                {% for mensaje in messages %}
+                    <p class="error">{{mensaje}}</p>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form class="registro" action="/registrar" method="post">
+                <label for="nombre">Nombre: </label>
+                <input type="text" name="nombre" id="nombre">
+                <label for="apellido">Apellido: </label>
+                <input type="text" name="apellido" id="apellido">
+                <label for="email">Email: </label>
+                <input type="text" name="email" id="email">
+                <label for="contrasena">Contraseña: </label>
+                <input type="password" name="contrasena" id="contrasena">
+                <label for="contrasena2">Confirmar contraseña: </label>
+                <input type="password" name="contrasena2" id="contrasena2">
+                <button type="submit">Registrar</button>
+            </form>
+        </article>
+        <article>
+            <h1>Iniciar sesión</h1>
+
+            {% with messages = get_flashed_messages(category_filter=['inicio_sesion']) %}
+                {% if messages %}
+                    {% for mensaje in messages %}
+                        <p class="error">{{mensaje}}</p>
+                    {% endfor %}
+                {% endif %}
+                {% endwith %}
+            
+            <form class="inicio_sesion" action="/iniciar_sesion" method="post">
+                <label for="email">Email: </label>
+                <input type="text" name="email" id="email">
+                <label for="contrasena">Contraseña: </label>
+                <input type="password" name="contrasena" id="contrasena">
+                <button type="submit">Iniciar sesión</button>
+            </form>
+        </article>
+    </main>
+</body>
+</html>

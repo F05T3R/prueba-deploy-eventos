@@ -1,0 +1,10 @@
+div {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+article {
+    border: 2px solid black;
+    padding-left: 10px;
+}
